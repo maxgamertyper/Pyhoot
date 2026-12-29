@@ -1,477 +1,705 @@
-tell me if anything seems inaccurate in an issue or email please, thanks!
-
 # Pyhoot
 
-A package that allows users to create Kahoot! clients and use the Kahoot! API to their will.
-Check out https://github.com/maxgamertyper/Pyhoot for more information or help.
+**Pyhoot** is an experimental Python library developed to explore Kahoot!'s client-server architecture and communication protocols.
 
-[![Downloads](https://static.pepy.tech/badge/pyhoot)](https://pepy.tech/project/pyhoot)  [![Downloads a week](https://static.pepy.tech/badge/pyhoot/week)](https://pepy.tech/project/pyhoot)
+**Project Status:** Pyhoot is no longer actively developed. The project is currently maintained as an archived educational and research project, and its functionality and documentation may be outdated.
 
-This is a library made by MaxGamerTyper1 to interface with the Kahoot API.
+Originally created as a personal software engineering project, Pyhoot provides an opportunity to investigate WebSocket communication, event-driven programming, reverse engineering, and the structure of interactive quiz applications.
 
-Pyhoot is a library to interact with the Kahoot API. Pyhoot supports joining and interacting with quizzes and all of their functions excluding team mode.
+The project focuses on understanding how clients communicate with servers and developing reusable Python abstractions for interacting with game sessions.
 
-New Release in 1996?
+**Pyhoot is primarily intended for educational purposes, experimentation, and software development.** It serves as a practical exploration of networking, protocol analysis, and application security.
+
+This is an independent, unofficial project and is not affiliated with or endorsed by Kahoot!.
+
+## Project Information
+
+- **Language:** Python
+- **Communication:** WebSockets
+- **Primary focus:** Client-server communication and protocol exploration
+- **Package:** [PyPI – Pyhoot](https://pypi.org/project/Pyhoot/)
+- **Source:** [GitHub Repository](https://github.com/maxgamertyper/Pyhoot)
+
+[![Downloads](https://static.pepy.tech/badge/pyhoot)](https://pepy.tech/project/pyhoot)
+[![Weekly Downloads](https://static.pepy.tech/badge/pyhoot/week)](https://pepy.tech/project/pyhoot)
+
+## Project Status
+
+Pyhoot's development has primarily been focused on experimentation and learning. Its documentation and functionality reflect the state of the project during its original development.
+
+Some functionality and observations documented here are historical and may no longer work as originally described. The project is maintained as an educational and archival reference rather than a representation of currently verified Kahoot! behavior.
 
 ## Installation
 
-https://pypi.org/project/Pyhoot/
+Pyhoot can be installed through pip:
 
+```bash
 pip install Pyhoot
+```
 
-## Stats
+Alternatively, visit the [PyPI project page](https://pypi.org/project/Pyhoot/).
 
-https://www.pepy.tech/projects/pyhoot
+## Project Statistics
 
-## current V1.5 Plans:
-* V1.5.0 will add hosting a game
-* V1.5.1 will add locking a game
-* V1.5.2 will add skipping questions and other things
+Package download statistics are available through [PePy](https://www.pepy.tech/projects/pyhoot).
 
-## Future Updates
+---
 
-### V1.6 (Little Progress):
-* add course support 
+# Development History and Roadmap
 
-### V1.6+ (ideas noted):
-* add proxy support (not sure when this would happen) 
-* add an answer getter (would not work with random answers and questions)
-* add other connection type support
-* add other game mode type support
-* add an ability to create a game
-* maybe add events for K!AntiBot extension
+The following plans were recorded during the original development of Pyhoot. They are retained for historical reference and should not be interpreted as an active development schedule.
 
+### V1.5
 
-## Documentation
+- V1.5.0: Add game hosting functionality.
+- V1.5.1: Add game locking functionality.
+- V1.5.2: Add question skipping and additional functionality.
 
-#### everything in here is from client.py
+### V1.6
 
+- Add course support.
 
-Player() -> the base bot class, is used to join the kahoot games
+### V1.6+
 
-BaseClient() -> this is not really useful unless you are trying to customize something
+Additional ideas considered during development:
 
-### BaseClient Class functions:
-* **Pong()** -> used to return the websockets Heartbeat ACK connection, enabled by default
+- Proxy support.
+- Answer retrieval.
+- Additional connection types.
+- Support for additional game modes.
+- Game creation functionality.
+- Potential integration with the K!AntiBot extension.
 
-* **Time()** -> used in some websocket messages, returns time.time() * 1000
+---
 
-* **Kill()** -> kills the websocket thread
+# Documentation
 
-* **Close()** -> closes the websocket thread
+The following documentation describes the original Pyhoot client implementation, primarily from `client.py`.
 
-* **EventListenerDecorator** -> sets a function to be an event listener
+Some functionality is included for historical completeness and may differ from current platform behavior.
+
+## Core Classes
+
+### `Player()`
+
+The primary client class used to establish a connection and interact with a Kahoot! game session.
+
+### `BaseClient()`
+
+The underlying client implementation. Primarily useful when developing custom functionality or extending the original client behavior.
+
+## BaseClient Class Functions
+
+- **`Pong()`**: Handles WebSocket heartbeat acknowledgments. Enabled by default.
+- **`Time()`**: Returns the current timestamp in milliseconds using `time.time() * 1000`.
+- **`Kill()`**: Terminates the WebSocket thread.
+- **`Close()`**: Closes the WebSocket connection and associated thread.
+- **`EventListenerDecorator`**: Decorator used to register event listener functions.
+
+### Event Listener Example
 
 ```python
-# event listener example
-@bot.EventListener(Ltype="Handshake1") 
+@bot.EventListener(Ltype="Handshake1")
 def hand1(data):
-print(f"handshake1 {data}")
+    print(f"handshake1 {data}")
 ```
 
-* **FindGame(pin:str)** -> checks to see if the game is running returns True if it is else False
+- **`FindGame(pin: str)`**: Checks whether a game associated with the supplied PIN is running. Returns `True` if found and `False` otherwise.
 
-has some other function that are used in the running of stuff
+Additional internal functions are used to manage client operations and communication.
 
-### Player Class:
+---
 
-* **AuthBruteForce:bool** this is used to determine if it should brute force the 2 factor authentication, broken at the moment, base value is False
+## Player Class
 
-* **RandomText:str** this is used to determine what the text should be if random_answer() is called on a text question, base text is "Hello, I am a bot and can not answer this question"
+### Properties
 
-* **CloseAfterFisconnect:bool** this is used to determine if the websocket should close after the player is disconnected, Base value is False
+- **`AuthBruteForce: bool`**: Historical authentication-testing setting. Originally intended to control automated handling of the two-step join authentication process. Default: `False`.
+- **`RandomText: str`**: Text used when `RandomAnswer()` encounters a text-based question. Default: `"Hello, I am a bot and can not answer this question"`.
+- **`CloseAfterDisconnect: bool`**: Determines whether the WebSocket connection should close automatically after a player disconnects. Default: `False`.
 
-### Player Class Functions():
+### General Functions
 
-* **Start(gamepin:str)** -> requires the gamepin, starts the websocket connection
+- **`Start(gamepin: str)`**: Establishes the WebSocket connection associated with the supplied game PIN.
 
-##### Joining functions
+### Joining Functions
 
-* **Join(name:str,quizuuid:str,profile:str,teammembers:list)** -> requires a username to join with, joins the gamepin specified in start(), optional args: profile, can be generated in GenerateProfile() and Quizuuid, this does nothing yet, teammembers, this will just be a list with the name in it if its empty otherwise it will be the teammembers and the name will be the team name
+- **`Join(name: str, quizuuid: str, profile: str, teammembers: list)`**: Handles joining a game session.
 
-* **JoinCrash(name:str)** -> requires a name to join with, joins the hosts game specified in start() but crashes the game
+  Arguments:
+  - `name`: Player or team name.
+  - `quizuuid`: Quiz UUID.
+  - `profile`: Optional profile generated through `GenerateProfile()`.
+  - `teammembers`: List of team members. If empty, the joining player's name is used.
 
-* **TeamJoinCrash(name:str)** -> requires a name to join with, joins the hosts game specified in start() but crashes the game if its a team game mode
+- **`JoinCrash(name: str)`**: Historical function associated with a game-joining vulnerability identified during development.
 
-##### Profile Functions
+- **`TeamJoinCrash(name: str)`**: Historical function associated with a game-joining vulnerability involving team game modes.
 
-* **GenerateProfile(avatar:str,cosmetic:str)** ->
+The two historical functions above are documented for completeness and are not recommended for normal client development.
 
-requires an avatar and comsmetic item (will update the list on release)
-Warning: some event avatar and cosmetics might be in there but they wont work
-returns the string that switches the avatar, should be sent into UpdateProfile()
+### Profile Functions
+
+- **`GenerateProfile(avatar: str, cosmetic: str)`**: Generates a profile string using an avatar and cosmetic item. The generated value can subsequently be passed to `UpdateProfile()`.
+
+  Some event-specific avatars and cosmetics may appear in the available lists without being supported by the platform. These are very likely heavily out of date due to the difference between Kahoot! at the V1.4.2 release and now.
+
+#### Available Characters
 
 ```python
-# Official Kahoot names
-Characters= ['SCARECROW', 'MUMMY', 'ZOMBIE', 'WOODCHUCK', 'MOOSE', 'DOG', 'CAT', 'MOUSE', 'RABBIT', 'FOX', 'WOLF', 'RACCOON', 'PANDA', 'FROG', 'OWL', 'CHICKEN', 'TURKEY', 'PENGUIN', 'POLAR_BEAR', 'CAMEL', 'TIGER', 'KOALA', 'KANGAROO', 'HORSE', 'DRAGON', 'UNICORN', 'MONSTER', 'FAUN', 'BRAIN', 'SKELETON', 'PLANET_EARTH']
-# Kahoot doesnt have official names for these so i just made them up
-Cosmetics= ['PUMPKIN_HAT', 'FRANKENSTEIN_HAT', 'SUNGLASSES', 'BASEBALL_CAP', 'FLOWER_CROWN', "KING'S_CROWN", 'VIKING_HELMET', 'GRADUATION_CAP', 'COWBOY_HAT', 'WITCH_HAT', 'HEADPHONES', 'HEARTS', 'HEART-SHAPED_SUNGLASSES', 'SAFETY_GOGGLES', 'HARD_HAT', 'SAFARI_HAT', 'TRAPPER_HAT', 'BEANIE', 'EYE_PATCH', 'SCARF', 'MONOCOLE', 'POWDERED_WIG', 'EINSTEIN_WIG', 'POMPADOUR_HAIR', 'NERD_GLASSES', 'TOP_HAT', 'PILOT_CAP', 'PARTY_HAT', 'DRAGON_MASK', 'MUSTACHE', 'PACIFIER', 'PANCAKE_HAT', 'ICE_CREAM_CONE_HAT', 'RAINBOW_GLASSES', 'SKI_GOGGLES', 'FOOTBALL_HELMET', 'ASTRONAUT_HELMET']
+Characters = [
+    'SCARECROW', 'MUMMY', 'ZOMBIE', 'WOODCHUCK',
+    'MOOSE', 'DOG', 'CAT', 'MOUSE', 'RABBIT',
+    'FOX', 'WOLF', 'RACCOON', 'PANDA', 'FROG',
+    'OWL', 'CHICKEN', 'TURKEY', 'PENGUIN',
+    'POLAR_BEAR', 'CAMEL', 'TIGER', 'KOALA',
+    'KANGAROO', 'HORSE', 'DRAGON', 'UNICORN',
+    'MONSTER', 'FAUN', 'BRAIN', 'SKELETON',
+    'PLANET_EARTH'
+]
 ```
 
-* **UpdateProfile(profile:str)** -> 
-
-requires the profile, a string, generated from profile_generator()
-updates the players profile
-
-* **ProfileCrash()** -> crashes the game by changing the profile of the player
-
-##### Answer Functions
-
-* **SubmitAnswer(answer,delay:int=0)** -> submits an asnwer
-
-requires the answer and has an optional delay
-answer of 0 is red, 1 is blue, 2 is yellow, 3 is green, auto corrects to the numbers if you type in the color
-
-* **AnswerCrash()** -> 
-
-crashes the game through answering a question
-
-* **RandomAnswer(delay:int=0)** ->
-
-can have a custom delay to look less like a bot if wanted
-just sends a random answer (put in the QuestionStarted listener function)
-
-#### **Brainstorm Functions**
-
-* **FinishBrainstorming()** ->
-
-Tells Kahoot that you are finished with brainstorming questions (multiple answers can be submitted)
-
-* **BrainstormVote(vote:bool,OptionID:int)** ->
-
-Sends the vote for the OptionID provided, OptionIDs are recieved in the BrainstormVoting listener function or at bot.BrainstormCandidates
-a Vote of False does nothing but go to the next option in the webpage
-you need to vote for all options for the game to register your answer as completed, including False
-
-* **RandomBrainstormVote(delay:int=.5)** ->
-
-Votes Randomly for brainstorm candidates
-has a delay argument that is optional to include, default is .5
-
-#### **Auth / 2-step-join functions**
-
-* **BruteAuth()** ->
-brute forces the 2-step-join, waits for the auth to reset before brute forcing
-
-* **AnswerAuth(sequence)** ->
-submits the sequence provided as the answer to the 2-step-join
-sequence has to be numbers of values 0-3 or else it will always be wrong (EX: [0,1,2,3], [3,0,2,1])
-sequence can be anything that turns into a list from list()
-
-##### Other Functions
-
-* **Disconnect()** -> has the player leave the game
-
-* **Any Function Avaliable in the BaseClient Class**
-
-### **Listener Functions**:
-
-* **Heartbeat** -> will return the heartbeat count once a heartbeat is sent, automatically returns the hearbeat call
-
-* **Handshake1** -> returns True once the handshake responds
-
-* **Handshake2** -> returns True once the second handshake responds
-
-* **ProfileUpdated** -> returns True if the profile updated else it returns False
-
-* **Disconnected** -> returns in the format {"Reason":Reason}
+#### Available Cosmetics
 
 ```python
-#Set reasons are:
-{"Reason":"Host Kicked Player"}
-{"Reason":"Host Left the Game"}
-{"Reason":"Player Left"}
-
-#Unknown disconnect:
-{"Reason":data,"Report":"This is an unknown disconnect, please report this and what happened"}
-please make an issue and send me the data and what happened in the game
+Cosmetics = [
+    'PUMPKIN_HAT', 'FRANKENSTEIN_HAT', 'SUNGLASSES',
+    'BASEBALL_CAP', 'FLOWER_CROWN', "KING'S_CROWN",
+    'VIKING_HELMET', 'GRADUATION_CAP', 'COWBOY_HAT',
+    'WITCH_HAT', 'HEADPHONES', 'HEARTS',
+    'HEART-SHAPED_SUNGLASSES', 'SAFETY_GOGGLES',
+    'HARD_HAT', 'SAFARI_HAT', 'TRAPPER_HAT',
+    'BEANIE', 'EYE_PATCH', 'SCARF', 'MONOCLE',
+    'POWDERED_WIG', 'EINSTEIN_WIG', 'POMPADOUR_HAIR',
+    'NERD_GLASSES', 'TOP_HAT', 'PILOT_CAP',
+    'PARTY_HAT', 'DRAGON_MASK', 'MUSTACHE',
+    'PACIFIER', 'PANCAKE_HAT', 'ICE_CREAM_CONE_HAT',
+    'RAINBOW_GLASSES', 'SKI_GOGGLES',
+    'FOOTBALL_HELMET', 'ASTRONAUT_HELMET'
+]
 ```
 
-* **QuestionStarted** -> returns the data for the start of a question:
+- **`UpdateProfile(profile: str)`**: Updates the player's profile using a profile string generated by `GenerateProfile()`.
+
+- **`ProfileCrash()`**: Historical function associated with a profile-update vulnerability identified during development.
+
+### Answer Functions
+
+- **`SubmitAnswer(answer, delay: int = 0)`**: Submits an answer to the current question.
+
+  Arguments:
+  - `answer`: Answer selection. Numeric values `0`, `1`, `2`, and `3` correspond to red, blue, yellow, and green, respectively. Color names can also be supplied.
+  - `delay`: Optional delay before submitting the answer.
+
+- **`AnswerCrash()`**: Historical function associated with an answer-submission vulnerability.
+
+- **`RandomAnswer(delay: int = 0)`**: Selects and submits a randomized answer. The optional delay controls the time before submission.
+
+  This function was originally designed to demonstrate automated interaction with different question types and can be called from a `QuestionStarted` event listener.
+
+### Brainstorm Functions
+
+These functions provide support for Kahoot!'s brainstorming question format.
+
+- **`FinishBrainstorming()`**: Notifies the game that the brainstorming submission process is complete.
+
+- **`BrainstormVote(vote: bool, OptionID: int)`**: Handles a vote for a brainstorming candidate identified by its option ID.
+
+  Option IDs are provided through the `BrainstormVoting` listener or stored in `bot.BrainstormCandidates`.
+
+- **`RandomBrainstormVote(delay: int = 0.5)`**: Generates a randomized brainstorming vote. The optional delay defaults to `0.5` seconds.
+
+### Authentication and Two-Step Join
+
+The following functions document the original authentication implementation.
+
+- **`BruteAuth()`**: Historical authentication-testing functionality.
+- **`AnswerAuth(sequence)`**: Handles submission of an authentication sequence.
+
+  The original implementation expected a sequence of values between `0` and `3`, represented as a list or an object convertible to one.
+
+These functions are retained as part of the project's historical API documentation.
+
+### Other Functions
+
+- **`Disconnect()`**: Disconnects the player from the current game session.
+- **Any function available in `BaseClient`**: The `Player` class also inherits functionality from `BaseClient`.
+
+---
+
+# Listener Functions
+
+Pyhoot uses event listeners to expose information received through the WebSocket connection.
+
+Listener functions can be registered using the `EventListener` decorator.
+
+## Connection and Session Events
+
+### `Heartbeat`
+
+Triggered when a heartbeat is received. Returns the heartbeat count and handles the corresponding heartbeat acknowledgment.
+
+### `Handshake1`
+
+Triggered when the first handshake receives a response. Returns `True` upon successful completion.
+
+### `Handshake2`
+
+Triggered when the second handshake receives a response. Returns `True` upon successful completion.
+
+### `ProfileUpdated`
+
+Returns `True` if the profile update was successful and `False` otherwise.
+
+### `Disconnected`
+
+Triggered when the player disconnects. Returns a dictionary containing the disconnection reason.
+
+Known reasons include:
+
+```python
+{"Reason": "Host Kicked Player"}
+{"Reason": "Host Left the Game"}
+{"Reason": "Player Left"}
+```
+
+Unknown disconnection reasons are returned in the following format:
 
 ```python
 {
-"QuestionType": # the question type
-"QuestionNumber": # the question number,
-"QuizQuestionCount": # amount of questions,
-"QuestionTime": #how long in miliseconds you have to answer the question,
-"NumberOfChoices": # the number of answer options,
-"SliderData": None if questiontype is not "slider" else 
+    "Reason": data,
+    "Report": "This is an unknown disconnect, please report this and what happened"
+}
+```
+
+Here, `data` contains the associated WebSocket information.
+
+If an unexpected disconnection occurs, an issue can be submitted with the returned information and relevant context.
+
+## Question Events
+
+### `QuestionStarted`
+
+Triggered when a question begins. Returns information about the question, including its type, number, available answer choices, and any associated question-specific data.
+
+Example structure:
+
+```python
 {
-"Unit": #the slider measurment unit,
-"Minimum": # the minimum slider range,
-"Maximum": # the maximum slider range,
-"Step": # the step of the slider minimum -> step -> maximum
-},
-"BrainstormData": None if questiontype is not "brainstorming" else {
-"NumberOfAnswers": #number of brainstorming answers allowed,
-"MaximumAnswerLength": #maximum length of brainstorm
-},
-"DropPinData": None if questiontype is not "drop_pin" or "pin_it" else {
-"VideoData": #Video Data,
-"ImageURL": # the ImageURL of the DropPin,
-"ImageData": # basic data of the Image,
-"Media": # tbh i have no idea, the amount of media im guessing
-},
-"ScaleData": None if questiontype is not "scale" else {
-"Start":info.get("start"), # if the type is nps this is set to 0
-"End":info.get("end"), # if the type is nps this is set to 10
-"LabelType":info.get("labelType"), # if the typ is nps this is set to likert
-"ScaleType":info.get("scaleType") # if the type is nps this is set to nps
-}
+    "QuestionType": "...",
+    "QuestionNumber": "...",
+    "QuizQuestionCount": "...",
+    "QuestionTime": "...",
+    "NumberOfChoices": "...",
+
+    "SliderData": None,
+
+    "BrainstormData": None,
+
+    "DropPinData": None,
+
+    "ScaleData": None
 }
 ```
 
+The question-specific fields depend on the question type.
 
-* **QuestionEnded** -> returns the data for the end of the question:
+**SliderData**
+
+Present for slider questions.
 
 ```python
-{"Correct": True or False,
-"CorrectAnswer": #will be one of [0,1,2,3] or a list of them, 
-"LeaderboardRank": #your leaderboard rank, int), 
-"LeaderboardScore": #your score, 
-"PointsData":{
-"PointsWithBonuses": #how many points you got from the question,
-"QuestionPoints": #how many points without bonuses you got from the question
-},
-"AnswerStreak": # Your answer streak level, 
-"EndedQuestion": #Which question number just ended, 
-"NemesisData": None if first-place or only-player else {
-"NemesisName": #nemsis' name,
-"NemesisScore": #nemesis' score,
-}
+{
+    "Unit": "...",
+    "Minimum": "...",
+    "Maximum": "...",
+    "Step": "..."
 }
 ```
 
-* **QuizStarted** -> returns Quiz question count and a little bit of data on the questions
+**BrainstormData**
+
+Present for brainstorming questions.
 
 ```python
-{"QuestionCount":QuizQuestionCout,int}
-QuestionData={"type":QuestionType,"PointType": PointType}
-# PointType can be None, Standard, or Double, its the multiplier of the points
-# QuestionType can be quiz, jumble, true or false, etc.
-# each question will get a QuestionData marking with the key Question{number}
-# the first question will contain another key called media
-```
-
-* **QuizEnded** -> returns the Quiz ended data:
-
-```python
-{"Rank": #players ending rank,
-"MedalType": #Player's Medal info None if under Rank 3,
-"QuizName": #the name of the quiz,
-"QuizId": #the uuid of the quiz, the one in the url on the quiz's home page,
-"IsNonPointQuiz": #True if the points dont count else false,
-"OrganizationId": #the orginization id of the host,
-"PrimaryUsage": #the primary usage of the kahoot,
-"QuizCoverData":{
-"QuizCoverAltText": # the alt text of the quiz image cover,
-"QuizCoverType": # the type of image (jpg,png,etc),
-"QuizCoverOrigin": #where the quiz cover came from,
-"QuizCoverSize": # a tuple of the (width,height) of the image
-},
-"PlayerStatistics": {
-"IncorrectAnswers": # how many answers were wrong,
-"CorrectAnswers": # how many answers were correct,
-"TotalScore": # total player score
-}
+{
+    "NumberOfAnswers": "...",
+    "MaximumAnswerLength": "..."
 }
 ```
 
-* **UnknownMessage** -> just sends the actual websocket message, I would not use this but i added it if you want to
+**DropPinData**
 
-* **Joined** -> returns True on success but can return an error
+Present for `drop_pin` and `pin_it` questions.
 
 ```python
-#set error:
-{"Error":"Duplicate name"}
-{"Error":"Game Locked"}
+{
+    "VideoData": "...",
+    "ImageURL": "...",
+    "ImageData": "...",
+    "Media": "..."
+}
 ```
-* **AuthReset** ->
-returns True when the auth is reset
 
-* **AuthCorrect** ->
-returns True when the auth is correct
+**ScaleData**
 
-* **AuthIncorrect** ->
-returns False when the auth is incorrect
+Present for scale questions.
 
-* **AuthLogin** ->
-returns True when the auth is correct and the bot has logged in the game (basically the final join step, will return True once the bot is fully registered and is on the host screen)
+```python
+{
+    "Start": "...",
+    "End": "...",
+    "LabelType": "...",
+    "ScaleType": "..."
+}
+```
 
-* **BrainstormVoting** ->
-returns the voting candidates in a list, this is automatically stored in the bot at bot.BrainstormCandidates
+The original implementation uses `None` for question-specific data that does not apply to the current question.
+
+### `QuestionEnded`
+
+Triggered when a question ends. Returns information about the player's answer, scoring, and leaderboard position.
+
+```python
+{
+    "Correct": True,
+    "CorrectAnswer": [0, 1, 2, 3],
+    "LeaderboardRank": 1,
+    "LeaderboardScore": 0,
+
+    "PointsData": {
+        "PointsWithBonuses": 0,
+        "QuestionPoints": 0
+    },
+
+    "AnswerStreak": 0,
+    "EndedQuestion": 1,
+
+    "NemesisData": None
+}
+```
+
+`CorrectAnswer` can contain one answer or a list of answers, depending on the question type.
+
+`NemesisData` is `None` when the player is in first place or is the only player. Otherwise, it contains information about the competing player.
+
+```python
+{
+    "NemesisName": "...",
+    "NemesisScore": 0
+}
+```
+
+### `QuizStarted`
+
+Triggered when a quiz begins. Returns the number of questions and additional information about each question.
+
+```python
+{
+    "QuestionCount": 0
+}
+```
+
+Question information is stored separately:
+
+```python
+QuestionData = {
+    "type": QuestionType,
+    "PointType": PointType
+}
+```
+
+`PointType` can be:
+
+- `None`
+- `Standard`
+- `Double`
+
+`QuestionType` identifies the question format, such as `quiz`, `jumble`, or `true or false`.
+
+Each question is stored using a key corresponding to its question number, such as `Question1`.
+
+The first question also contains an additional `media` key.
+
+### `QuizEnded`
+
+Triggered when a quiz ends. Returns information about the final player statistics and quiz metadata.
+
+```python
+{
+    "Rank": 1,
+    "MedalType": None,
+    "QuizName": "...",
+    "QuizId": "...",
+    "IsNonPointQuiz": False,
+    "OrganizationId": "...",
+    "PrimaryUsage": "...",
+
+    "QuizCoverData": {
+        "QuizCoverAltText": "...",
+        "QuizCoverType": "...",
+        "QuizCoverOrigin": "...",
+        "QuizCoverSize": (0, 0)
+    },
+
+    "PlayerStatistics": {
+        "IncorrectAnswers": 0,
+        "CorrectAnswers": 0,
+        "TotalScore": 0
+    }
+}
+```
+
+`MedalType` is `None` when the player finishes outside the top three positions.
+
+### `UnknownMessage`
+
+Exposes the underlying WebSocket message for events that do not have a dedicated listener.
+
+This is primarily intended for protocol exploration and debugging.
+
+## Joining Events
+
+### `Joined`
+
+Triggered when the player successfully joins a game.
+
+Returns `True` upon success or an error object when joining fails.
+
+Known error examples:
+
+```python
+{"Error": "Duplicate name"}
+{"Error": "Game Locked"}
+```
+
+### `AuthReset`
+
+Returns `True` when the authentication state is reset.
+
+### `AuthCorrect`
+
+Returns `True` when authentication is successful.
+
+### `AuthIncorrect`
+
+Returns `False` when authentication is unsuccessful.
+
+### `AuthLogin`
+
+Returns `True` once authentication is complete and the player has successfully registered in the game.
+
+### `BrainstormVoting`
+
+Triggered when brainstorming voting begins.
+
+Returns a list of available candidates, which is also stored in `bot.BrainstormCandidates`.
+
+Example structure:
 
 ```python
 [
-    {'id':int,
-    'answers':[
-        {"text":str}, # this can be repeated multiple times in one "answers" key if there is a grouped item
+    {
+        "id": int,
+        "answers": [
+            {"text": str}
         ]
-    } # there will be multiple of these types of data as you need at least 2 to start a vote
+    }
 ]
-# the name of the dictionary keys is correct and the value is just the type of object it will be
 ```
 
-* **TeamCreated** ->
-returns the team name, the first step of team join
-returns the player name if the gamemode is normal
+An `answers` list can contain multiple entries when answers have been grouped together.
 
-```py
-{'TeamName': 'my team'}
-```
+## Team Events
 
-* **TeamJoined** ->
-returns the players team members, only activated in team mode
+### `TeamCreated`
 
-```py
+Triggered when a team is created.
+
+Returns the team name in team mode or the player name in standard mode.
+
+```python
 {
-"TeamMembers":info.get("memberNames")
+    "TeamName": "my team"
 }
 ```
 
-* **TeamTalk** ->
-returns the data on the current team talk
+### `TeamJoined`
 
-```py
+Triggered when the team has completed the joining process.
+
+Returns the team members:
+
+```python
 {
-"QuestionIndex":info.get("questionIndex"),
-"QuestionType":info.get("gameBlockType"),
-"TeamTalkDuration":info.get("duration")
+    "TeamMembers": [...]
 }
 ```
 
-## Found Bugs
+### `TeamTalk`
 
-I could fix all of these for kahoot! (maybe not false lobbies since idk how that works yet)
+Triggered when a team discussion begins.
 
-### severe bugs
-* being able to crash lobbies
+Returns information about the current team discussion:
 
-### decent bugs
-* having infinite name length
-* bypasses name generator (namerator)
+```python
+{
+    "QuestionIndex": 0,
+    "QuestionType": "...",
+    "TeamTalkDuration": 0
+}
+```
 
-### minor bugs
-* being able to create false lobbies (the lobby code is valid but nobody can join (stays open for like an hour im guessing))
-* being able to change profiles mid-game
+---
 
-## Change Log:
+# Historical Security Research
 
-### V1.0:
-First Release!
-The bot can connect to classic game mode and can answer quiz-type questions, join using a web socket, and understand some events within the game!
+This section documents security-related behaviors and unexpected application responses identified during the original development of Pyhoot.
 
-### V1.1:
-Added support for all question types in Client.random_answer() and Client.submit_answer()
+These observations were part of the project's exploration of client-server communication, application validation, and protocol behavior.
 
-### V1.2:
-Fixed the Client.change_profile() function so it actually works
-Added a way to crash the Kahoot lobby with Client.crash_lobby()
-Added a way to bypass the 2-step-join Kahoot feature
+The findings are retained as an archival record of the project's development. They are not intended as instructions for disrupting services or interfering with other users.
 
-### v1.2.1:
-Updated Github files so that it would auto-release to PyPi after realizing V1.2 didn't work
+The documented behaviors may have since been addressed by Kahoot! and should not be assumed to remain reproducible.
 
-### v1.2.2:
-Remove annoying print statements left in V1.2.1, Oops!
+### Previously Identified Behaviors
 
-### V1.3.0:
-Improved the code so that it was more readable and easier to understand, improved the listener outputs of [ auth_reset, auth_correct, auth_incorrect, disconnected] as they were the easiest:
+**Severe observations**
+- Unexpected behavior associated with game lobby stability.
 
-auth_reset -> returns True when the auth is reset
-auth_correct -> returns True when the auth is correct
-auth_incorrect -> returns False when the auth is incorrect
-disconnected -> returns in {"Reason": Reason} format with the reasons being: "Host Kicked Player", "Player Left", "Host Left the Game", if the disconnection reason is unknown please send it to me, it will be in the format: {"Reason": data, "Report": "This is an unknown disconnect, please report this and what happened"} with data being the WebSocket log
+**Additional observations**
+- Inconsistent player-name length validation.
+- Differences between client-side name generation and server-side validation.
 
-Thanks!
-V1.3.1 should be out fairly soon, sorry for the wait kind of lost courage!
+**Other observations**
+- Unexpected lobby creation behavior.
+- Profile updates being accepted during an active game session.
 
-### V1.3.1:
-I updated the readme.md file to include everything in the info directory
-removed the info directory
+These findings reflect observations made during the original development of Pyhoot. Their current status has not been independently verified.
 
-Actually added documentation finally
+---
 
-Updated the rest of the listener functions to have relevant information (check the documentation for the updates)
+# Changelog
 
-V1.3.2 will add the ability to vote for brainstorming questions, hopefully, wont take too long
+The following changelog preserves the original development history of Pyhoot.
 
-### V1.3.2:
-Added the ability to vote for brainstorming
+### V1.0
 
-added functions:
+Initial release!
 
-RandomBrainstormVote(delay:int=.5)
-BrainstormVote(vote:bool,OptionID:int)
-FinishBrainstorming()
+- Added the ability to connect to classic game modes.
+- Implemented quiz-type question answering.
+- Established WebSocket connections.
+- Added support for interpreting game events.
 
-added the "brainstorm_voting" listener function for when brainstorm voting start
+### V1.1
 
-added the "QuestionType" to the question_started listener function (i can't believe i forgot this)
+- Added support for all question types in `RandomAnswer()` and `SubmitAnswer()`.
 
-Updated the profile_generator to include the new profiles and cosmetics, made a thing to automate this process
+### V1.2
 
-updated documentation and readme to current release
+- Fixed `UpdateProfile()` functionality.
+- Added historical game-lobby testing functionality.
+- Added support for the original two-step authentication research.
 
-V1.3.3 should fix the authentication brute force.
+### V1.2.1
 
-V1.4.1 will just be renaming functions as I like the format more and dont want 1.3.3 to be an outlier compared to 1.3.*. 
-Ex: profile_generator -> GenerateProfile, random_answer -> RandomAnswer
+- Updated GitHub files to enable automatic releases to PyPI after identifying issues with the V1.2 release.
 
-### V1.3.3:
-Fixed the auth / 2-step-join brute force, can be disabled
+### V1.2.2
 
-added functions:
-auth_brute() (this is auto used on the join function if auth_brute_force is set to True)
-auth_answer(sequence) (the sequence can be anything as long as it can be turned into a list)
+- Removed leftover debug print statements from V1.2.1.
 
-added new joined result {"Result":False,"Reason":"Game Locked"} (this happens when trying to join the game but its locked)
+### V1.3.0
 
-added the "auth_login" listener function for once the auth is completed and the bot has joined, returns True
+- Improved code readability and organization.
+- Updated listener output formats for:
+  - `AuthReset`
+  - `AuthCorrect`
+  - `AuthIncorrect`
+  - `Disconnected`
+- Standardized disconnection information into a dictionary containing the reason.
+- Added additional information for unknown disconnection events.
 
-updated documentation and readme to current release
+### V1.3.1
 
-V1.4.1 will just be renaming functions as I like the format more
-Ex: profile_generator -> GenerateProfile, random_answer -> RandomAnswer (CamelCase, this will also happen with Listener Functions)
+- Expanded the README to include information previously stored in the `info` directory.
+- Removed the separate `info` directory.
+- Added documentation for the previously undocumented functionality.
+- Updated listener documentation with additional information.
 
-### V1.4.0:
-Renamed functions and listeners into CamelCase so that they all match
-Ex: profile_generator -> GenerateProfile, random_answer -> RandomAnswer
+### V1.3.2
 
-updated documentation and readme to current release
+- Added brainstorming voting support.
+- Added the following functions:
+  - `RandomBrainstormVote(delay: int = 0.5)`
+  - `BrainstormVote(vote: bool, OptionID: int)`
+  - `FinishBrainstorming()`
+- Added the `BrainstormVoting` listener.
+- Added `QuestionType` to the `QuestionStarted` listener.
+- Updated the profile generator with additional characters and cosmetics.
+- Added automation for updating the profile lists.
+- Updated documentation to reflect the new functionality.
 
-V1.4.1 will add team joining functionality
+### V1.3.3
 
-### V1.4.1:
-Added a few things:
+- Updated the original authentication implementation.
+- Added the following functions:
+  - `BruteAuth()`
+  - `AnswerAuth(sequence)`
+- Added the `AuthLogin` listener.
+- Added additional information to joining results, including game-lock status.
+- Updated documentation to reflect the new functionality.
 
-Listener Functions:
-TeamTalk -> called once team talk starts
-TeamCreated -> called once the team is created, returns the team name or player name
-TeamJoined -> called once the team is fully joined and just needs to do the auth, returns the team members
+### V1.4.0
 
-Functions:
-TeamJoinCrash -> crashes the game when joining in team mode
-JoinVerify -> automatically called when joining the game, can call ig idk why you would tho
-FinishTeamJoin -> automatically called when joining the game, can call ig idk why you would tho
+- Renamed functions and listeners to use consistent CamelCase naming.
+- Examples:
+  - `profile_generator` → `GenerateProfile`
+  - `random_answer` → `RandomAnswer`
+- Updated documentation to reflect the new naming conventions.
 
-Removed Functions:
-DataFactory
-PacketFactory
+### V1.4.1
 
-updated documentation and readme to current release
+Added additional team functionality.
 
-V1.4.2 will add team joining on separate devices
+**New listener functions:**
+- `TeamTalk`
+- `TeamCreated`
+- `TeamJoined`
+
+**Additional functions:**
+- `TeamJoinCrash`
+- `JoinVerify`
+- `FinishTeamJoin`
+
+**Removed functions:**
+- `DataFactory`
+- `PacketFactory`
+
+Updated documentation to reflect the changes.
 
 ### V1.4.2
 
-Added support for slider, nps slider, and pin it questions
+- Added support for slider questions.
+- Added support for NPS slider questions.
+- Added support for Pin It questions.
+- Updated available cosmetics and characters.
+- Renamed `Player` class arguments to use CamelCase.
+- Implemented `CloseAfterDisconnect`.
 
-Updated cosmetics and characters
+**Exceptions:**
 
-renamed Player class args to camel case
-Implemented CloseAfterDisconnect
+- Added `UnknownQuestionType`, which is raised when an unsupported or previously unidentified question type is encountered.
 
-Exceptions:
-UnknownQuestionType, throws when a new questiontype is found, if this happnes please report an issue
+If this exception occurs unexpectedly, consider submitting an issue with the relevant context.
+
+---
+
+# Contributing and Issues
+
+If you encounter unexpected behavior, documentation inaccuracies, or compatibility issues, feel free to open an issue on the [GitHub repository](https://github.com/maxgamertyper/Pyhoot).
+
+Reports containing relevant error messages, WebSocket information, and reproduction context are particularly helpful.
+
+Contributions and suggestions related to documentation, code quality, networking, and educational applications are welcome.
